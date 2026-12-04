@@ -1,6 +1,7 @@
 
 var fs = require('fs')
 var path = require('path')
+var provenance = require('./provenance')
 
 var charmap = JSON.parse(
   fs.readFileSync(path.resolve(__dirname, '../config/charmap.json'), 'utf8'))
@@ -26,6 +27,9 @@ var clean = (locales) =>
 
 
 var build = () => {
+  var info = provenance.record()
+  console.log('~> %s', provenance.describe(info))
+
   // update charmap - remove duplicates and sort
   fs.writeFileSync(
     path.resolve(__dirname, '../config/charmap.json'),
